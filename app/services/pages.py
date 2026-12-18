@@ -4,6 +4,7 @@ from sqlalchemy.orm import Session
 
 from app.errors import AppError
 from app.models import Page, Space
+from app.producer import send_event
 from app.repositories import repo
 from app.services.common import get_or_404, require_user
 
@@ -37,20 +38,24 @@ def create(db: Session, data):
     page = Page(**data.model_dump())
     db.add(page)
     db.commit()
-    logger.info("page created id=%s", page.id)
+    send_event(page, "page_created")
+    logger.info("Создана страница №%s", page.id)
     return page
 
 
 def get(db: Session, page_id: int):
-    return get_or_404(db, Page, page_id)
+    page = get_or_404(db, Page, page_id)
+    send_event(page, "page_viewed")
+    return page
 
 
 def change_status(db: Session, page_id: int, status: str):
-    # Блокировка строки: параллельные запросы не обойдут правила переходов
+    # Блокируем запись, пока меняем статус. Второй запрос подождёт.
     page = db.get(Page, page_id, with_for_update=True) or get_or_404(db, Page, page_id)
     check_transition(page.status, status)
     page.status = status
     db.commit()
     db.refresh(page)
-    logger.info("page status changed id=%s status=%s", page_id, status)
+    send_event(page, "page_status_changed")
+    logger.info("У страницы №%s новый статус — %s", page_id, status)
     return page
