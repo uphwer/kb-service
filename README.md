@@ -4,6 +4,8 @@
 
 ## Структура репозитория
 
+- [KAFKA.md](KAFKA.md) — как проверить отправку событий при создании, просмотре и публикации страницы;
+
 - `Dockerfile`, `docker-compose.yml` — сборка и запуск сервисов;
 - `docker/postgres/init.sql` — создание тестовой БД `kb_test` при первом старте Postgres;
 - `docker/clickhouse/init.sql` — инициализация БД `kb` в ClickHouse;
