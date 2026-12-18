@@ -1,0 +1,9 @@
+services:
+  app:
+    entrypoint:
+      - /bin/sh
+      - -ec
+      - |
+        alembic upgrade head
+        python -m app.g_extension
+        exec uvicorn app.g_extension:app --host 0.0.0.0 --port 8000

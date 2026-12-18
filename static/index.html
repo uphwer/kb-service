@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Полка · База знаний</title>
+<script async src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script async src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
+<script async src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap flex items-center">
+<a href="#/" class="brand"><svg width="32" height="32" viewBox="0 0 32 32" fill="#215948"><rect x="1" y="5" width="7" height="23" rx="2"/><rect x="10" y="2" width="7" height="26" rx="2"/><path d="M18 7l7-2 6 21-7 2z"/></svg>Полка</a>
+<nav><a href="#/" id="spaces">Пространства</a><a href="#/stats" id="stats">Аналитика</a></nav>
+
+<select id="user" aria-label="Активный автор"></select>
+</div></header>
+<div id="error" role="alert" hidden class="wrap"></div>
+<main class="wrap" id="main"></main>
+<dialog id="modal"><form id="create">
+<h2>Новое пространство</h2>
+<label>Название<input name="name" required maxlength="100" autofocus></label>
+<label>Описание<textarea name="description" rows="3" maxlength="300"></textarea></label>
+<div class="flex gap-2"><button>Создать</button><button type="button" class="light" onclick="this.closest('dialog').close()">Отмена</button></div>
+<p role="alert"></p>
+</form></dialog>
+<script src="app.js"></script>
+</body></html>
