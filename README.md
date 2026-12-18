@@ -2,6 +2,8 @@
 
 Сервис для хранения пространств и страниц базы знаний (аналог Confluence / Notion) на Python 3.12 + FastAPI, PostgreSQL, Apache Kafka, ClickHouse и Apache Airflow.
 
+Правила веток и релизов: [Git Flow](CONTRIBUTING.md).
+
 ## Структура репозитория
 
 - `Dockerfile`, `docker-compose.yml` — сборка и запуск сервисов;
