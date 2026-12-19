@@ -1,4 +1,4 @@
-# База знаний (учебный проект)
+# База знаний
 
 Сервис для хранения пространств и страниц базы знаний (аналог Confluence / Notion) на Python 3.12 + FastAPI, PostgreSQL, Apache Kafka, ClickHouse и Apache Airflow.
 
